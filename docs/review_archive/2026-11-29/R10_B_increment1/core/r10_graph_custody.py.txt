@@ -1,0 +1,81 @@
+"""R10-B isolated byte-custody component. No filesystem or process operations.
+Input bytes and external pins are supplied by a future independent acquisition boundary.
+Caps are candidate component limits, NOT service or simultaneous-memory bounds.
+"""
+from pathlib import PureWindowsPath
+from dataclasses import dataclass
+from types import MappingProxyType
+from r10_admission import need,digest,sha_ok,U64
+
+REVIEW_ONLY=True
+MAX_OBJECTS=16384
+MAX_DISTINCT_BYTES=448<<20
+MAX_MEMBER_BYTES=256<<20
+MAX_PATHS=4096
+MAX_ACQUISITIONS=65536
+MAX_ACQUIRED_BYTES=1152<<20
+MAX_COMPARED_BYTES=1152<<20
+
+def identity(raw):
+    need(type(raw) is bytes,'R10_GRAPH_RAW_TYPE')
+    return {'bytes':len(raw),'sha256':digest(raw)}
+
+def id_key(oid):
+    need(type(oid) is dict and set(oid)=={'bytes','sha256'} and type(oid['bytes']) is int and 0<=oid['bytes']<=U64 and sha_ok(oid['sha256']),'R10_GRAPH_ID')
+    return oid['sha256'],oid['bytes']
+
+def logical_path(n):
+    need(type(n) is str and 0<len(n)<=4096 and '\\' not in n and ':' not in n,'R10_GRAPH_PATH')
+    for p in n.split('/'):
+        need(p not in ('','.','..') and p==p.rstrip(' .') and not PureWindowsPath(p).is_reserved() and not any(ord(c)<32 or 0xD800<=ord(c)<=0xDFFF or c in '<>"|?*' for c in p),'R10_GRAPH_PATH')
+    return n
+
+def ref_id(ref):
+    need(type(ref) is dict and set(ref)=={'path','bytes','sha256'},'R10_GRAPH_REF')
+    logical_path(ref['path']); oid={k:ref[k] for k in ('bytes','sha256')};id_key(oid);return oid
+
+def logical_ref(path,raw):
+    return {'path':logical_path(path),**identity(raw)}
+
+def rows_map(rows,*,ordered=True):
+    need(type(rows) is list and 0<len(rows)<=MAX_PATHS,'R10_GRAPH_MEMBER_COUNT')
+    out={};folded=set();previous=None
+    for r in rows:
+        ref_id(r);n=r['path'];fold=n.casefold()
+        need(fold not in folded,'R10_GRAPH_PATH_COLLISION')
+        need(not ordered or previous is None or previous<n,'R10_GRAPH_MEMBER_ORDER')
+        folded.add(fold);out[n]=r;previous=n
+    # A file cannot be an ancestor of another member, including casefold aliases.
+    for n in folded:
+        parts=n.split('/')
+        need(not any('/'.join(parts[:i]) in folded for i in range(1,len(parts))),'R10_GRAPH_PATH_PREFIX')
+    return out
+
+@dataclass(frozen=True,slots=True,init=False)
+class Custody:
+    """Bounded immutable snapshots with explicit duplicate-byte comparison.
+    Not a stable filesystem acquisition and never an owner authority cache.
+    """
+    _data: MappingProxyType
+    _counts: tuple
+    def __init__(self, acquisitions, *, byte_cap=MAX_DISTINCT_BYTES,object_cap=MAX_OBJECTS,acquisition_cap=MAX_ACQUISITIONS,acquired_cap=MAX_ACQUIRED_BYTES,compared_cap=MAX_COMPARED_BYTES):
+        need(type(acquisitions) in (list,tuple) and type(byte_cap) is int and 0<=byte_cap<=MAX_DISTINCT_BYTES and type(object_cap) is int and 0<=object_cap<=MAX_OBJECTS and type(acquisition_cap) is int and 0<=acquisition_cap<=MAX_ACQUISITIONS and len(acquisitions)<=acquisition_cap,'R10_GRAPH_CUSTODY_CAP')
+        need(type(acquired_cap) is int and 0<=acquired_cap<=MAX_ACQUIRED_BYTES and type(compared_cap) is int and 0<=compared_cap<=MAX_COMPARED_BYTES,'R10_GRAPH_CUSTODY_CAP')
+        objects={};by_sha={};total=hashed=compared=0
+        for pair in acquisitions:
+            need(type(pair) in (tuple,list) and len(pair)==2,'R10_GRAPH_ACQUISITION');claim,raw=pair;key=id_key(claim)
+            need(type(raw) is bytes and len(raw)==key[1] and len(raw)<=MAX_MEMBER_BYTES,'R10_GRAPH_OBJECT_SIZE')
+            need(hashed+len(raw)<=acquired_cap,'R10_GRAPH_ACQUIRED_CAP');hashed+=len(raw);need(digest(raw)==key[0],'R10_GRAPH_OBJECT_HASH')
+            if key[0] in by_sha:need(by_sha[key[0]]==key[1],'R10_GRAPH_COLLISION')
+            if key in objects:
+                need(compared+2*len(raw)<=compared_cap,'R10_GRAPH_COMPARE_CAP');compared+=2*len(raw);need(objects[key]==raw,'R10_GRAPH_COLLISION')
+            else:
+                need(len(objects)<object_cap and total+len(raw)<=byte_cap,'R10_GRAPH_CUSTODY_CAP')
+                by_sha[key[0]]=key[1];objects[key]=raw;total+=len(raw)
+        object.__setattr__(self,'_data',MappingProxyType(objects));object.__setattr__(self,'_counts',(len(acquisitions),len(objects),total,hashed,compared))
+    @property
+    def keys(self):return frozenset(self._data)
+    @property
+    def counts(self):return self._counts
+    def get(self,oid):
+        k=id_key(oid);need(k in self._data,'R10_GRAPH_OBJECT_MISSING');return self._data[k]

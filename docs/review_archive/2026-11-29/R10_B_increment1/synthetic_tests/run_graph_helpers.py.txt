@@ -1,0 +1,207 @@
+"""Finite synthetic transport tests using actual unchanged R10-A schemas.
+No project modules or H entrypoints. No host/process/physical evidence claims.
+"""
+import sys,json,copy,time
+from pathlib import Path
+from collections import Counter
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'core'))
+import r10_graph as g
+import r10_graph_custody as c
+from r10_admission import Halt,Admission,WIRE,digest
+from r10_metadata import canonical
+from r10_validator import compile_new_schema
+raws={k:(ROOT/'schemas'/(v+'_R10_A_CANDIDATE.json')).read_bytes() for k,v in g.SCHEMAS.items()}
+manifest={n:h for h,n in (line.split('  ',1) for line in (ROOT/'review/SCHEMA_SHA256SUMS.txt').read_text().splitlines())}
+pinned={k:{'bytes':len(b),'sha256':manifest['schemas/'+g.SCHEMAS[k]+'_R10_A_CANDIDATE.json']} for k,b in raws.items()}
+schemas=g.GraphSchemas(raws,pinned)
+parsed={k:json.loads(b) for k,b in raws.items()}
+CASES=[]
+
+def test(name,fn,code=None,group='graph'):
+    try:
+        value=fn();ok=code is None and value is not False;actual=None;cls=None
+    except Exception as e:
+        actual=str(e);cls=type(e).__name__;ok=code is not None and type(e) in (Halt,Admission) and actual==code
+    CASES.append({'name':name,'group':group,'pass':ok,'expected_error':code,'error':actual,'exception':cls})
+    if not ok:print('FAIL',name,code,actual,cls,file=sys.stderr)
+
+# Actual complete schema-valid *structural* records with harmless placeholder bytes.
+# No fake runtime role results, functional claims or independent owner approvals.
+# Generate required shape from schema, explicitly setting identity/ref fields.
+PLACE=b'SYNTHETIC PLACEHOLDER NOT EVIDENCE\n';WINDOWS=r'C:\Synthetic\source.bin'
+def gen(s,root,ref):
+    if '$ref' in s:return gen(root['$defs'][s['$ref'].split('/')[-1]],root,ref)
+    if 'const' in s:return copy.deepcopy(s['const'])
+    if 'enum' in s:return copy.deepcopy(s['enum'][0])
+    if 'anyOf' in s:return gen(s['anyOf'][0],root,ref)
+    t=s.get('type')
+    if type(t) is list:t=t[0]
+    if t=='object':
+        if set(s.get('properties',{}))=={'path','bytes','sha256'}:return copy.deepcopy(ref)
+        return {k:gen(s['properties'][k],root,ref) for k in s.get('required',[])}
+    if t=='array':return [gen(s['items'],root,ref) for _ in range(s.get('minItems',0))]
+    if t=='string':return '0'*64 if s.get('pattern')=='^[0-9a-f]{64}$' else 'synthetic'
+    if t in ('integer','number'):return s.get('minimum',0)
+    if t=='boolean':return False
+    if t=='null':return None
+    raise AssertionError(s)
+
+def prefix_graph(root='F',mutation=None):
+    pins={};census={};objects=[];nodes={};tags=g.TAGS[:g.TAGS.index(root)+1]
+    for i,tag in enumerate(tags):
+        files={'payload/placeholder.bin':PLACE};r=c.logical_ref('payload/placeholder.bin',PLACE)
+        absref={'path':WINDOWS,**c.identity(PLACE)}
+        def put(n,b):files[n]=b;return c.logical_ref(n,b)
+        lane=tag if i<2 else 'L2';stage='LEGACY' if i<2 else tag;run='synthetic-'+tag
+        cat=gen(parsed['catalog'],parsed['catalog'],absref);auth=gen(parsed['authority'],parsed['authority'],r);env=gen(parsed['envelope'],parsed['envelope'],r)
+        for v in (cat,auth):v.update(object_store_root=r'C:\Synthetic\store',generation_id='synthetic-generation')
+        for v in (auth,env):v.update(lane=lane,stage=stage,variant_id=None,run_id=run,authorization_reference='synthetic-review-only')
+        for branch in parsed['envelope']['allOf']:
+            try:compile_new_schema(branch['if'],parsed['envelope'])(env)
+            except Halt:chosen=branch.get('else',{})
+            else:chosen=branch.get('then',{})
+            for k,s in chosen.get('properties',{}).items():
+                if k not in ('lane','stage','variant_id'):env[k]=gen(s,parsed['envelope'],r)
+        # Mandatory legacy/L2 host and preservation records are only placeholder byte refs here.
+        copied={}
+        for k in parsed['index']['properties']['copied_inputs']['required']:
+            cat[k]=copy.deepcopy(absref);copied[k]=put('inputs/'+k,PLACE);env[k]=copied[k]
+        external={}
+        for k in parsed['index']['properties']['external_inputs']['required']:
+            if k.startswith('stage_'):cat['stage_distributions'][k[6:]]['archive']=copy.deepcopy(absref)
+            else:cat[k]=copy.deepcopy(absref)
+            external[k]=put('inputs/external/'+k,PLACE)
+        rows=[];anchors=[];prior=[]
+        for t in tags[:i]:
+            p=pins[t];row={'tag':t};anchor={'tag':t};source={'tag':t}
+            for k in g.EDGE_KEYS:
+                raw=nodes[t][k];row[k]=put(g.prior_paths(tags.index(t))[k],raw);anchor[k+'_bytes']=p[k]['bytes'];anchor[k+'_sha256']=p[k]['sha256']
+                if k!='envelope':source[k]={'path':'C:\\Synthetic\\prior\\'+t+'\\'+k+'.json',**p[k]}
+                else:source.update(node_envelope_bytes=p[k]['bytes'],node_envelope_sha256=p[k]['sha256'])
+            rows.append(row);anchors.append(anchor);prior.append(source)
+        cat['prior']=prior;auth['prior_anchors']=anchors;env['prior_receipts']=rows;env['prior_lane_results']=[x['envelope'] for x in rows];auth['h_manifest_sha256']=env['h_checksum_manifest']['sha256']
+        if mutation and tag==root:mutation('before_raw',cat,auth,env,rows,files)
+        cr=canonical(cat);auth['catalog_sha256']=digest(cr);ar=canonical(auth)
+        idx={'schema':WIRE,'transport_kind':'GRAPH','authority':auth,'catalog':cat,'authority_raw':put('inputs/owner_authority.json',ar),'catalog_raw':put('inputs/lane_catalog.json',cr),'copied_inputs':copied,'external_inputs':external,'q_source_pins':put('inputs/q_source_pins.json',PLACE),'g_comparator':put('inputs/g_comparator.py',PLACE),'prior_receipts':rows}
+        if mutation and tag==root:mutation('index',idx,env,files)
+        env['input_hash_index']=put('input_hash_index.json',canonical(idx));er=canonical(env);files[g.ENVELOPE]=er
+        if mutation and tag==root:mutation('before_build',files)
+        data,mr,rr=g.build_transport(tag,run,files,schemas)
+        if mutation and tag==root:mr,rr,data=mutation('after_build',mr,rr,data) or (mr,rr,data)
+        p={'node_manifest':c.identity(mr),'receipt':c.identity(rr),'envelope':c.identity(er),'authority':c.identity(ar),'catalog':c.identity(cr)}
+        node={'node_manifest':mr,'receipt':rr,'envelope':er}
+        if tag!=root:
+            own_record={'format':WIRE,'scope':'SYNTHETIC_OWNER_PIN_ONLY','tag':tag,'run_id':run,**{k:p[k] for k in ('node_manifest','receipt','envelope','authority')},'certification_credit':False,'all_certified':False,'retry_authorized':False}
+            if mutation:mutation('owner',tag,own_record)
+            own=canonical(own_record)
+            p['owner_disposition']=c.identity(own);node['owner_disposition']=own;objects.append((c.identity(own),own))
+        pins[tag]=p;nodes[tag]=node;census[tag]=json.loads(mr)['members'];objects.extend((c.identity(b),b) for b in [*data.values(),mr,rr])
+    return objects,pins,census
+
+def verify(bundle,root='F'):
+    o,p,cs=bundle;return g.TransportVerifier(c.Custody(o),schemas).verify(root,p,cs)
+
+def mutate_at(phase,fn):
+    def f(name,*args):
+        if name==phase:return fn(*args)
+    return f
+
+start=time.perf_counter(); positives=[]
+for i,tag in enumerate(g.TAGS):
+    def positive(tag=tag,i=i):
+        b=prefix_graph(tag);v=verify(b,tag);positives.append({'tag':tag,**v,'custody_counts':list(c.Custody(b[0]).counts)});return v['edges']==i*(i+1)//2 and v['nodes']==i+1 and v['certification_credit'] is False
+    test('prefix_'+tag,positive,group='complete_prefix')
+# Keep one independent fixture for external pin/census/physical closure adversaries.
+base=prefix_graph('F')
+def alter_base(fn):
+    b=copy.deepcopy(base);fn(*b);return verify(b)
+test('extra_object',lambda:alter_base(lambda o,p,cs:o.append((c.identity(b'extra'),b'extra'))),'R10_GRAPH_SCOPE_OBJECT_SET')
+test('missing_object',lambda:alter_base(lambda o,p,cs:o.__setitem__(slice(None),[x for x in o if x[0]!=p['F']['node_manifest']])),'R10_GRAPH_OBJECT_MISSING')
+test('missing_pin',lambda:alter_base(lambda o,p,cs:p.pop('L0')),'R10_GRAPH_PIN_SET')
+test('census_missing',lambda:alter_base(lambda o,p,cs:cs['F'].pop()),'R10_GRAPH_CENSUS:F')
+test('census_reordered',lambda:alter_base(lambda o,p,cs:cs['F'].reverse()),'R10_GRAPH_CENSUS:F')
+test('receipt_pin_wrong',lambda:alter_base(lambda o,p,cs:p['F'].update(receipt=p['E']['receipt'])),'R10_GRAPH_RECEIPT')
+test('envelope_pin_wrong',lambda:alter_base(lambda o,p,cs:p['F'].update(envelope=p['E']['envelope'])),'R10_GRAPH_ENVELOPE_PIN')
+test('authority_pin_wrong',lambda:alter_base(lambda o,p,cs:p['F'].update(authority=p['E']['authority'])),'R10_GRAPH_AUTHORITY_PIN')
+# All fields recomputed after mutations, not merely corrupted outer digests.
+def bad_prefix(cat,auth,env,rows,files):rows.reverse();cat['prior'].reverse();auth['prior_anchors'].reverse();env['prior_lane_results'].reverse()
+test('prefix_reversed_resealed',lambda:verify(prefix_graph('F',mutate_at('before_raw',bad_prefix))),'R10_GRAPH_PREFIX:F')
+def skip(cat,auth,env,rows,files):rows.pop();cat['prior'].pop();auth['prior_anchors'].pop();env['prior_lane_results'].pop()
+test('prefix_skipped_resealed',lambda:verify(prefix_graph('F',mutate_at('before_raw',skip))),'R10_GRAPH_PREFIX:F')
+def wrong_anchor(cat,auth,env,rows,files):auth['prior_anchors'][0]['receipt_sha256']='0'*64
+test('owner_anchor_resealed',lambda:verify(prefix_graph('F',mutate_at('before_raw',wrong_anchor))),'J_PRIOR_GRAPH_ANCHOR:L0')
+def wrong_catalog(cat,auth,env,rows,files):cat['prior'][0]['node_envelope_sha256']='0'*64
+test('prior_catalog_resealed',lambda:verify(prefix_graph('F',mutate_at('before_raw',wrong_catalog))),'R10_GRAPH_PRIOR_CATALOG:L0')
+def wrong_index(idx,env,files):idx['prior_receipts']=list(reversed(idx['prior_receipts']))
+test('index_prefix_resealed',lambda:verify(prefix_graph('F',mutate_at('index',wrong_index))),'R10_GRAPH_PRIOR_PARITY:F')
+def wrong_raw(idx,env,files):idx['authority']=dict(idx['authority'],authorization_reference='forged')
+test('raw_authority_resealed',lambda:verify(prefix_graph('F',mutate_at('index',wrong_raw))),'R10_GRAPH_RAW_PARITY')
+def wrong_lock(cat,auth,env,rows,files):env['all_certified']=True
+test('true_lock_resealed',lambda:verify(prefix_graph('F',mutate_at('before_raw',wrong_lock))),'SCHEMA_CONST:$/all_certified')
+def wrong_index_bytes(mr,rr,data):
+    m=json.loads(mr);d=dict(data);d[g.EXTERNAL]=canonical([]);ref=c.logical_ref(g.EXTERNAL,d[g.EXTERNAL]);m['external_index']=ref;m['members']=[ref if x['path']==g.EXTERNAL else x for x in m['members']];mraw=canonical(m);return mraw,canonical(g.receipt_for(m,mraw,d[g.ENVELOPE],d[g.EXTERNAL])),d
+test('external_index_resealed',lambda:verify(prefix_graph('F',mutate_at('after_build',wrong_index_bytes))),'R10_GRAPH_EXTERNAL_INDEX')
+def noncanon(mr,rr,data):return mr+b'\n',rr,data
+test('noncanonical_manifest',lambda:verify(prefix_graph('F',mutate_at('after_build',noncanon))),'R10_GRAPH_NONCANONICAL')
+# Isolated byte-custody/path cases.
+for n in ['','/abs','../a','a/../b','a//b','a/','a\\b','C:foo','a.','a ','CON','a/NUL.txt','a\n','a\x00','a?b']:
+    test('bad_path_'+repr(n),lambda n=n:c.logical_path(n),'R10_GRAPH_PATH','path')
+for a,b,code in [('A','a','R10_GRAPH_PATH_COLLISION'),('a','a/b','R10_GRAPH_PATH_PREFIX'),('A/b','a','R10_GRAPH_PATH_PREFIX'),('b','a','R10_GRAPH_MEMBER_ORDER')]:
+    test('rows_'+a+'_'+b,lambda a=a,b=b:c.rows_map([c.logical_ref(a,b'a'),c.logical_ref(b,b'b')]),code,'path')
+# Patch only isolated module's digest function to exercise collision branches, not real SHA collisions.
+from unittest.mock import patch
+with patch.object(c,'digest',lambda b:'0'*64):
+    test('same_sha_different_size',lambda:c.Custody([({'bytes':1,'sha256':'0'*64},b'a'),({'bytes':2,'sha256':'0'*64},b'bb')]),'R10_GRAPH_COLLISION','custody')
+    test('same_pair_different_bytes',lambda:c.Custody([({'bytes':1,'sha256':'0'*64},b'a'),({'bytes':1,'sha256':'0'*64},b'b')]),'R10_GRAPH_COLLISION','custody')
+test('duplicate_exact',lambda:c.Custody([(c.identity(b'a'),b'a')]*2).counts==(2,1,1,2,2),group='custody')
+test('object_bad_hash',lambda:c.Custody([({'bytes':1,'sha256':'0'*64},b'a')]),'R10_GRAPH_OBJECT_HASH','custody')
+test('object_bad_len',lambda:c.Custody([(c.identity(b'a'),b'ab')]),'R10_GRAPH_OBJECT_SIZE','custody')
+test('object_cap',lambda:c.Custody([(c.identity(b'a'),b'a')],object_cap=0),'R10_GRAPH_CUSTODY_CAP','custody')
+test('byte_cap',lambda:c.Custody([(c.identity(b'a'),b'a')],byte_cap=0),'R10_GRAPH_CUSTODY_CAP','custody')
+test('acquisition_cap',lambda:c.Custody([(c.identity(b'a'),b'a')],acquisition_cap=0),'R10_GRAPH_CUSTODY_CAP','custody')
+test('schema_pin_bad',lambda:g.GraphSchemas(raws,dict(pinned,aux={'bytes':len(raws['aux']),'sha256':'0'*64})),'R10_BIND_RAW','schema')
+test('acquired_cap',lambda:c.Custody([(c.identity(b'a'),b'a')],acquired_cap=0),'R10_GRAPH_ACQUIRED_CAP','custody')
+test('compare_cap',lambda:c.Custody([(c.identity(b'a'),b'a')]*2,compared_cap=1),'R10_GRAPH_COMPARE_CAP','custody')
+def bad_owner(tag,d):
+    if tag=='L1':d['run_id']='wrong-run'
+test('owner_scope_resealed',lambda:verify(prefix_graph('F',mutate_at('owner',bad_owner))),'R10_GRAPH_OWNER_SCOPE')
+# Avoid mutating the external pin through a shared dict: deep copy the field before alteration.
+def bad_owner_bind(tag,d):
+    if tag=='L1':d['authority']=dict(d['authority'],sha256='0'*64)
+test('owner_identity_resealed',lambda:verify(prefix_graph('F',mutate_at('owner',bad_owner_bind))),'R10_GRAPH_OWNER_BINDING:L1')
+def duplicate_run(mr,rr,data):
+    m=json.loads(mr);m['run_id']='synthetic-E';return canonical(m),rr,data
+test('duplicate_run',lambda:verify(prefix_graph('F',mutate_at('after_build',duplicate_run))),'R10_GRAPH_TAG_RUN')
+def prior_path(cat,auth,env,rows,files):
+    old=rows[0]['receipt']['path'];new='prior/alternate_receipt.json';files[new]=files.pop(old);rows[0]['receipt']=dict(rows[0]['receipt'],path=new)
+test('prior_alias_resealed',lambda:verify(prefix_graph('F',mutate_at('before_raw',prior_path))),'R10_GRAPH_PRIOR_PATH:L0')
+def census_bad_type(o,p,cs):cs['F'][0]['bytes']=True
+test('census_type',lambda:alter_base(census_bad_type),'R10_GRAPH_ID')
+def bad_reserved(mr,rr,data):
+    m=json.loads(mr);m['envelope']=m['external_index'];return canonical(m),rr,data
+test('reserved_ref',lambda:verify(prefix_graph('F',mutate_at('after_build',bad_reserved))),'R10_GRAPH_RESERVED_REFS')
+# Each of the 21 directed edges is individually tampered with and the enclosing
+# parent authority, index, envelope, manifest and receipt are rebuilt.
+for i,parent in enumerate(g.TAGS):
+    for j,child in enumerate(g.TAGS[:i]):
+        def alter(cat,auth,env,rows,files,j=j):auth['prior_anchors'][j]['receipt_sha256']='0'*64
+        test('edge_'+parent+'_'+child,lambda parent=parent,alter=alter:verify(prefix_graph(parent,mutate_at('before_raw',alter)),parent),'J_PRIOR_GRAPH_ANCHOR:'+child,'edge_adversaries')
+# Verify external publication bytes only as a pending-review marker, not approval.
+o,p,cs=base
+publication={'format':WIRE,'run_id':'synthetic-F','tag':'F','root_manifest':p['F']['node_manifest'],'root_receipt':p['F']['receipt'],'authority':p['F']['authority'],'status':'CAPTURE_COMPLETE_PENDING_INDEPENDENT_REVIEW','certification_credit':False}
+def pub_check(rec,pin=None):
+    raw=canonical(rec);return g.TransportVerifier(c.Custody(o),schemas).verify('F',p,cs,publication_raw=raw,publication_id=c.identity(raw) if pin is None else pin)
+test('publication_valid',lambda:pub_check(publication)['external_publication_record_checked'],group='publication')
+test('publication_wrong_receipt',lambda:pub_check(dict(publication,root_receipt=p['E']['receipt'])),'R10_GRAPH_PUBLICATION_BINDING','publication')
+test('publication_wrong_pin',lambda:pub_check(publication,{'bytes':0,'sha256':'0'*64}),'R10_GRAPH_PUBLICATION_PIN','publication')
+test('publication_credit_true',lambda:pub_check(dict(publication,certification_credit=True)),'SCHEMA_CONST:$/certification_credit','publication')
+test('publication_missing_id',lambda:g.TransportVerifier(c.Custody(o),schemas).verify('F',p,cs,publication_raw=canonical(publication)),'R10_GRAPH_PUBLICATION_PIN','publication')
+def extra_owner(tag,d):
+    if tag=='L1':d['extra']=True
+test('owner_extra_field',lambda:verify(prefix_graph('F',mutate_at('owner',extra_owner))),'R10_GRAPH_OWNER_SHAPE','owner')
+def credit_owner(tag,d):
+    if tag=='L1':d['certification_credit']=True
+test('owner_credit_true',lambda:verify(prefix_graph('F',mutate_at('owner',credit_owner))),'R10_GRAPH_OWNER_SCOPE','owner')
+report={'status':'SYNTHETIC_TRANSPORT_TESTS_ONLY','cases':CASES,'total':len(CASES),'passed':sum(x['pass'] for x in CASES),'groups':dict(Counter(x['group'] for x in CASES)),'positive_prefixes':positives,'elapsed_local_s':time.perf_counter()-start,'qualification':'Actual schema-valid synthetic structure only; no capture, functional roles, owner authentication, host qualification or graph acceptance.'}
+Path(sys.argv[1]).write_text(json.dumps(report,indent=2)+'\n');print(report['passed'],report['total']);sys.exit(0 if report['passed']==report['total'] else 1)

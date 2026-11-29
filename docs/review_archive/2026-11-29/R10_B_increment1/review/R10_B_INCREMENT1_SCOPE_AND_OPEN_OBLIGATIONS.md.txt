@@ -1,0 +1,31 @@
+# R10-B increment 1 — synthetic graph transport foundation
+
+2026-11-29 | R10_B_INCREMENT1_SYNTHETIC_GRAPH_TRANSPORT_FOUNDATION_PREPARED_INTEGRATION_OPEN_NOT_FREEZE_READY
+
+## Authority
+Owner explicitly reconciled the governing R3 source/schema audit, superseding the pre-upload hold, and issued CONDITIONAL_REVIEW_ONLY_R10_B. R10-A restricted source/schema completion and independent textual source audit recorded as supplied. Independent binary rehash false. No freeze or runtime clearance. Existing review gate and unresolved interpreter sentinel are byte-identical.
+
+## New source
+- `core/r10_graph_custody.py`: exact typed IDs, logical paths (including casefold collision and file/ancestor rejection), bounded immutable byte-snapshot custody, SHA and exact duplicate comparisons, count/byte/collision guards. No filesystem acquisition.
+- `core/r10_graph.py`: compile five unchanged R3 schema families against supplied exact schema pins; noncircular manifest/index/receipt construction; independent scoped census and all member readback; receipt recomputation; envelope/index/authority/catalog structural validation and raw/parsed binding; all ordered earlier tags, four prior ref identities, catalog and owner anchor parity, exact earlier envelope bytes; optional separately pinned external pending-review publication record. Only synthetic owner record scope accepted, no actual approval inferred.
+- `synthetic_tests/run_graph_helpers.py`: isolated synthetic fixtures using full real structural schemas and harmless placeholder capture content; no actual H/G or preflight entrypoint. Test-only local calls, no Windows operations.
+
+R9 logical paths preserved for prior aliases except explicit `bundle.zip` -> `node_manifest.json` replacement. Canonical new manifest, receipt and external index, historical raw payload untouched. External owner record uses explicitly provisional closed `SYNTHETIC_OWNER_PIN_ONLY` grammar and external identity; no real signature or owner acceptance. No schema changes. No new role. R3 entrypoint/launch code not changed; R10-B helpers not wired into launch. All gates remain locked.
+
+## Evidence
+88/88 finite checks in 8 groups. Seven positive prefix graphs (edge counts 0,1,3,6,10,15,21). Every one of 21 prefix edges separately tampered and parent metadata resealed; expected exact anchor rejection. Additional missing/extra objects, wrong receipt/authority, index/census, owner scope/binding/credit, path collision, duplicate run, acquisition budget, injected collision and publication cases. The F synthetic prefix fixture has 252 member rows, 884 resolver calls, 56 distinct objects. Custody counts [acquisitions, distinct objects, distinct bytes, acquisition SHA input, both duplicate comparison operands] = [272, 56, 261477, 536454, 549954]. These do not include all hash/canonical/validation work. No new host timing qualification. Earlier R3 1780/1780 ledger retained as history; not rerun or counted as fresh tests.
+
+Test preparation initially had a raw string syntax error (no execution). First executable run 51/52: unsorted adversarial path rows triggered member-order rejection before intended prefix rejection. Corrected test order. Intermediate 60/60; final 88/88 after further cases and immutable custody/publication additions. Both result snapshots retained. No failure omitted.
+
+## Open obligations
+- Only pure in-memory synthetic transport construction/verification, no physical store acquisition or publication; no accepted prior graph can be produced.
+- Expected pin set and census externally supplied; tests construct them from synthetic fixture. Genuine independent owner channel and exact disposition contract, independent capture census and physical source-to-use not established. Synthetic owner record is deliberately incompatible with genuine approval.
+- Actual capture roles, full envelope semantics, reference inventories, H/G/Q pins and dependency semantic qualification, comparator-first precedence, actual argv/context derivation not implemented in this verifier. Placeholder bytes are intentionally accepted only as synthetic transport.
+- No parent/index/envelope producer wiring, no L1/L2 release, no L3/GSC/JSC roles, no shadow pack/rebuild, no JSC17 temporal sequence, no JSC21/JSC22 transport, HALT or export. All R3 entrypoints unchanged.
+- The added graph helpers use five actual schema families; all seven remain unchanged. Synthetic owner-disposition shape is an explicit reviewable local grammar, not a new schema family or approved owner record.
+- Candidate limits 448 MiB distinct bytes, 256 MiB per object, 16384 objects, 65536 acquisitions, 1152 MiB acquisition hash input and 1152 MiB comparison operands, 4096 member rows per lane. Builder uses conservative logical (not distinct) bytes cap 448 MiB, may reject otherwise admissible aliases; must review.
+- Counters are finite component observations: no complete meter for receipt hashes, builder hashes, canonicalization, schema and typed equality, allocation/GC/dictionary work, external IO, failure or host service. In-memory store retains caller bytes; memory target not proven.
+- No exact JSC17 control result or legacy ledger adjudication inferred from generic anchor rejection. No F-01 runtime stack qualification; new F source binding review remains open.
+
+## Preservation
+29 archived identities freshly rehashed at sealing; no live scan. All 31 previous production modules, seven schemas, 226 role rows, six historical flat JSON inputs, F01 line text and candidate SHA bindings unchanged. 33 flat production modules + 7 schemas + 2 role tables + 6 historical static JSON + manifest = 49 flat members. All 42 canonical mirror entries byte-identical. No G, historical numerical source, preservation collector, Git/worktree or environment edits. No actual H/G entrypoint, formal preflight, Windows operation, project import or certification expansion. No full R10-B milestone or independent clearance claimed.

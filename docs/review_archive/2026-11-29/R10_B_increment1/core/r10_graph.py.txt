@@ -1,0 +1,157 @@
+"""R10-B first transport component; pure helpers, no live entrypoints.
+No result constitutes an accepted prior graph or permits H/G execution.
+Future independently authenticated pins/census are prerequisites, not produced here.
+"""
+from types import MappingProxyType
+from r10_admission import need,digest,parse_bounded,WIRE
+from r10_metadata import canonical
+from r10_validator import compile_new_schema
+from r10_binding import exact_json,typed_same
+from r10_environment import path_key
+from r10_graph_custody import (Custody,identity,id_key,logical_ref,logical_path,ref_id,rows_map,MAX_PATHS,MAX_MEMBER_BYTES,MAX_DISTINCT_BYTES)
+
+REVIEW_ONLY=True
+TAGS=('L0','L1','B','C','D','E','F')
+ENVELOPE='envelope.json'; EXTERNAL='EXTERNAL_HASH_INDEX.json'
+SCHEMAS={'aux':'AUXILIARY_RECORD_SCHEMAS','envelope':'J_TRANSFER_ENVELOPE_SCHEMA','index':'H_INPUT_HASH_INDEX_SCHEMA','authority':'H_OWNER_LANE_AUTHORITY_SCHEMA','catalog':'H_LANE_INPUT_CATALOG_SCHEMA'}
+EDGE_KEYS=('node_manifest','receipt','envelope','owner_disposition')
+
+def prior_paths(i):
+    return {k:f'prior/{i:02d}_'+suffix for k,suffix in zip(EDGE_KEYS,('node_manifest.json','receipt.json','envelope.json','owner_disposition.txt'))}
+LOCKS=('integration_accepted','all_certified','certification_credit','implementation_accepted')
+
+def canonical_parse(raw):
+    v=parse_bounded(raw,'auxiliary_record')[0]
+    need(canonical(v)==raw,'R10_GRAPH_NONCANONICAL');return v
+
+class GraphSchemas:
+    def __init__(self,raws,pins):
+        need(type(raws) is dict and type(pins) is dict and set(raws)==set(pins)==set(SCHEMAS),'R10_GRAPH_SCHEMA_SET')
+        parsed={k:exact_json(raws[k],pins[k],'schema') for k in SCHEMAS}
+        checks={k:compile_new_schema(parsed[k]) for k in SCHEMAS if k!='aux'}
+        for k in ('lane_manifest','graph_receipt','prior_edge','owner_anchor','graph_publication'):
+            checks[k]=compile_new_schema(parsed['aux']['$defs'][k],parsed['aux'])
+        self.checks=MappingProxyType(checks)
+    def check(self,k,v):return self.checks[k](v)
+
+def tag_of(e):
+    if e['lane'] in ('L0','L1'):return e['lane']
+    need(e['lane']=='L2' and e['stage'] in TAGS[2:],'R10_GRAPH_TAG');return e['stage']
+
+def receipt_for(m,manifest_raw,envelope_raw,index_raw):
+    result={'format':WIRE,'scope':'REVIEW_COMPONENT_ONLY','tag':m['tag'],'run_id':m['run_id'],'certification_credit':False}
+    for k,b in [('manifest',manifest_raw),('envelope',envelope_raw),('external_index',index_raw)]:
+        result[k+'_sha256']=digest(b);result[k+'_bytes']=len(b)
+    return result
+
+def build_transport(tag,run_id,files,schemas):
+    """Non-circular metadata construction over independently supplied capture bytes.
+    Does not validate capture semantics or write/publish any files.
+    """
+    need(tag in TAGS and type(run_id) is str and 0<len(run_id)<=4096,'R10_GRAPH_TAG')
+    need(type(files) is dict and ENVELOPE in files and EXTERNAL not in files and 0<len(files)<MAX_PATHS,'R10_GRAPH_BUILD_SET')
+    need(all(type(n) is str and type(b) is bytes and len(b)<=MAX_MEMBER_BYTES for n,b in files.items()),'R10_GRAPH_BUILD_TYPE')
+    total=sum(map(len,files.values()));need(total<=MAX_DISTINCT_BYTES,'R10_GRAPH_BUILD_CAP')
+    rows=[logical_ref(n,files[n]) for n in sorted(files)];rows_map(rows)
+    index_raw=canonical(rows);need(total+len(index_raw)<=MAX_DISTINCT_BYTES,'R10_GRAPH_BUILD_CAP');data={**files,EXTERNAL:index_raw};members=sorted([*rows,logical_ref(EXTERNAL,index_raw)],key=lambda x:x['path']);by=rows_map(members)
+    m={'format':WIRE,'tag':tag,'run_id':run_id,'transport_kind':'GRAPH','envelope':by[ENVELOPE],'external_index':by[EXTERNAL],'members':members}
+    schemas.check('lane_manifest',m);mr=canonical(m);r=receipt_for(m,mr,data[ENVELOPE],index_raw);schemas.check('graph_receipt',r)
+    return data,mr,canonical(r)
+
+def owner_record(raw,pin,tag,run_id):
+    """Proposed closed *synthetic* owner-disposition grammar only.
+    No real owner authenticity or acceptance claim. Future contract adjudication required.
+    """
+    d=canonical_parse(raw)
+    need(type(d) is dict and set(d)=={'format','scope','tag','run_id','node_manifest','receipt','envelope','authority','certification_credit','all_certified','retry_authorized'},'R10_GRAPH_OWNER_SHAPE')
+    need(d['format']==WIRE and d['scope']=='SYNTHETIC_OWNER_PIN_ONLY' and d['tag']==tag and d['run_id']==run_id and all(d[k] is False for k in ('certification_credit','all_certified','retry_authorized')),'R10_GRAPH_OWNER_SCOPE')
+    for k in ('node_manifest','receipt','envelope','authority'):
+        id_key(d[k]);need(d[k]==pin[k],'R10_GRAPH_OWNER_BINDING:'+tag)
+    return d
+
+def refs_in(value):
+    """Walk admitted JSON for logical refs. Call only on known logical subtrees."""
+    todo=[value]
+    while todo:
+        v=todo.pop()
+        if type(v) is dict:
+            if set(v)=={'path','bytes','sha256'}:yield v
+            else:todo.extend(reversed(tuple(v.values())))
+        elif type(v) is list:todo.extend(reversed(v))
+
+class TransportVerifier:
+    """One invocation, fixed external synthetic pin set. No graph acceptance cache.
+    Exact scoped object set required; no inference from store enumeration.
+    """
+    def __init__(self,store,schemas):
+        need(type(store) is Custody and type(schemas) is GraphSchemas,'R10_GRAPH_DOMAIN');self.store=store;self.schemas=schemas
+    def verify(self,root,pins,census,*,publication_raw=None,publication_id=None):
+        need(root in TAGS,'R10_GRAPH_TAG');tags=TAGS[:TAGS.index(root)+1]
+        need(type(pins) is dict and tuple(pins)==tags and type(census) is dict and tuple(census)==tags,'R10_GRAPH_PIN_SET')
+        used=set();runs=set();nodes={};edges=0;member_rows=0;ref_rows=0
+        def get(oid):
+            b=self.store.get(oid);used.add(id_key(oid));return b
+        for tag in tags:
+            pin=pins[tag];fields={'node_manifest','receipt','envelope','authority','catalog'}|({'owner_disposition'} if tag!=root else set())
+            need(type(pin) is dict and set(pin)==fields,'R10_GRAPH_PIN_SHAPE')
+            for v in pin.values():id_key(v)
+            mr=get(pin['node_manifest']);m=self.schemas.check('lane_manifest',canonical_parse(mr));need(m['tag']==tag and m['run_id'] not in runs,'R10_GRAPH_TAG_RUN');runs.add(m['run_id'])
+            by=rows_map(m['members']);member_rows+=len(by)
+            expected=census[tag];need(type(expected) is list and len(expected)==len(m['members']),'R10_GRAPH_CENSUS:'+tag)
+            # Independently supplied census must be typed, not bool/int-equal to member IDs.
+            for ref in expected:ref_id(ref)
+            need(expected==m['members'],'R10_GRAPH_CENSUS:'+tag)
+            need(by.get(ENVELOPE)==m['envelope'] and by.get(EXTERNAL)==m['external_index'],'R10_GRAPH_RESERVED_REFS')
+            need(ref_id(m['envelope'])==pin['envelope'],'R10_GRAPH_ENVELOPE_PIN')
+            def resolve(r):
+                nonlocal ref_rows
+                oid=ref_id(r);need(by.get(r['path'])==r,'R10_GRAPH_MEMBER_REF:'+r['path']);ref_rows+=1;return get(oid)
+            # Acquire every member, even those not directly referenced by the envelope.
+            for r in m['members']:resolve(r)
+            er=resolve(m['envelope']);ixr=resolve(m['external_index']);ix=canonical_parse(ixr)
+            need(ix==[r for r in m['members'] if r['path']!=EXTERNAL],'R10_GRAPH_EXTERNAL_INDEX')
+            rr=get(pin['receipt']);r=self.schemas.check('graph_receipt',canonical_parse(rr));need(r==receipt_for(m,mr,er,ixr),'R10_GRAPH_RECEIPT')
+            e=self.schemas.check('envelope',parse_bounded(er,'transfer_envelope')[0]);need(tag_of(e)==tag and e['run_id']==m['run_id'] and all(e[k] is False for k in LOCKS),'R10_GRAPH_ENVELOPE_SCOPE')
+            for ref in refs_in(e):resolve(ref)
+            need(e['input_hash_index']['path']=='input_hash_index.json','R10_GRAPH_INDEX_PATH')
+            idx=self.schemas.check('index',parse_bounded(resolve(e['input_hash_index']),'input_hash_index')[0])
+            ar,cr=idx['authority_raw'],idx['catalog_raw'];need(ar['path']=='inputs/owner_authority.json' and cr['path']=='inputs/lane_catalog.json','R10_GRAPH_AUTHORITY_PATH')
+            need(ref_id(ar)==pin['authority'] and ref_id(cr)==pin['catalog'],'R10_GRAPH_AUTHORITY_PIN')
+            a=self.schemas.check('authority',parse_bounded(resolve(ar),'owner_authority')[0]);c=self.schemas.check('catalog',parse_bounded(resolve(cr),'lane_catalog')[0]);need(typed_same(a,idx['authority']) and typed_same(c,idx['catalog']),'R10_GRAPH_RAW_PARITY')
+            need(a['catalog_sha256']==pin['catalog']['sha256'] and a['h_manifest_sha256']==e['h_checksum_manifest']['sha256'] and all(a[k]==e[k] for k in ('run_id','authorization_reference','lane','stage','variant_id')),'R10_GRAPH_AUTHORITY_BINDING')
+            need(all(a[k]==c[k] for k in ('object_store_root','generation_id','transport_kind')),'R10_GRAPH_GENERATION')
+            for key,ref in idx['copied_inputs'].items():
+                source=c[key];need(ref==e[key] and (ref is None)==(source is None),'R10_GRAPH_COPIED_REF:'+key)
+                if ref is not None:
+                    need(ref['path']=='inputs/'+key and ref_id(ref)=={k:source[k] for k in ('bytes','sha256')},'R10_GRAPH_COPIED_REF:'+key);resolve(ref);path_key(source['path'])
+            for key,ref in idx['external_inputs'].items():
+                source=c['stage_distributions'][key[6:]]['archive'] if key.startswith('stage_') else c[key]
+                need(ref['path']=='inputs/external/'+key and ref_id(ref)=={k:source[k] for k in ('bytes','sha256')},'R10_GRAPH_EXTERNAL_REF:'+key);resolve(ref);path_key(source['path'])
+            need(idx['q_source_pins']['path']=='inputs/q_source_pins.json' and idx['g_comparator']['path']=='inputs/g_comparator.py','R10_GRAPH_SOURCE_REF_PATH')
+            resolve(idx['q_source_pins']);resolve(idx['g_comparator'])
+            prefix=tags[:tags.index(tag)];rows=e['prior_receipts'];anchors=a['prior_anchors'];catalog=c['prior']
+            need([x['tag'] for x in rows]==[x['tag'] for x in anchors]==[x['tag'] for x in catalog]==list(prefix),'R10_GRAPH_PREFIX:'+tag)
+            need(typed_same(rows,idx['prior_receipts']) and e['prior_lane_results']==[x['envelope'] for x in rows],'R10_GRAPH_PRIOR_PARITY:'+tag)
+            for j,(row,anchor,src) in enumerate(zip(rows,anchors,catalog)):
+                child=row['tag'];self.schemas.check('prior_edge',row);self.schemas.check('owner_anchor',anchor);edges+=1
+                expected_pin=pins[child]
+                for k in EDGE_KEYS:
+                    need(row[k]['path']==prior_paths(j)[k],'R10_GRAPH_PRIOR_PATH:'+child)
+                    actual=ref_id(row[k]);need(actual==expected_pin[k] and anchor[k+'_bytes']==actual['bytes'] and anchor[k+'_sha256']==actual['sha256'],'J_PRIOR_GRAPH_ANCHOR:'+child)
+                    resolve(row[k])
+                    if k!='envelope':
+                        path_key(src[k]['path']);need({x:src[k][x] for x in ('bytes','sha256')}==actual,'R10_GRAPH_PRIOR_CATALOG:'+child)
+                    else:need(src['node_envelope_bytes']==actual['bytes'] and src['node_envelope_sha256']==actual['sha256'],'R10_GRAPH_PRIOR_CATALOG:'+child)
+                need(child in nodes,'R10_GRAPH_PRIOR_ORDER');need(resolve(row['envelope'])==nodes[child],'R10_GRAPH_PRIOR_ENVELOPE:'+child)
+            if tag!=root:owner_record(get(pin['owner_disposition']),pin,tag,m['run_id'])
+            nodes[tag]=er
+        need(edges==len(tags)*(len(tags)-1)//2,'R10_GRAPH_EDGE_COUNT');need(used==self.store.keys,'R10_GRAPH_SCOPE_OBJECT_SET')
+        # Publication metadata is external to the scoped object set. A record is
+        # optional for pre-publication validation; it never grants owner acceptance.
+        need((publication_raw is None)==(publication_id is None),'R10_GRAPH_PUBLICATION_PIN')
+        if publication_raw is not None:
+            id_key(publication_id);need(type(publication_raw) is bytes and len(publication_raw)<=8<<20 and identity(publication_raw)==publication_id,'R10_GRAPH_PUBLICATION_PIN')
+            pub=self.schemas.check('graph_publication',canonical_parse(publication_raw));p=pins[root]
+            e=parse_bounded(nodes[root],'transfer_envelope')[0]
+            need(pub['tag']==root and pub['run_id']==e['run_id'] and pub['root_manifest']==p['node_manifest'] and pub['root_receipt']==p['receipt'] and pub['authority']==p['authority'],'R10_GRAPH_PUBLICATION_BINDING')
+        return {'status':'SYNTHETIC_TRANSPORT_PARITY_ONLY_NOT_ACCEPTED','root':root,'nodes':len(tags),'edges':edges,'member_rows':member_rows,'ref_rows':ref_rows,'distinct_objects':len(used),'external_publication_record_checked':publication_raw is not None,'certification_credit':False,'all_certified':False,'retry_authorized':False}

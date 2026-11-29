@@ -1,0 +1,872 @@
+{
+  "status": "SYNTHETIC_TRANSPORT_TESTS_ONLY",
+  "cases": [
+    {
+      "name": "prefix_L0",
+      "group": "complete_prefix",
+      "pass": true,
+      "expected_error": null,
+      "error": null,
+      "exception": null
+    },
+    {
+      "name": "prefix_L1",
+      "group": "complete_prefix",
+      "pass": true,
+      "expected_error": null,
+      "error": null,
+      "exception": null
+    },
+    {
+      "name": "prefix_B",
+      "group": "complete_prefix",
+      "pass": true,
+      "expected_error": null,
+      "error": null,
+      "exception": null
+    },
+    {
+      "name": "prefix_C",
+      "group": "complete_prefix",
+      "pass": true,
+      "expected_error": null,
+      "error": null,
+      "exception": null
+    },
+    {
+      "name": "prefix_D",
+      "group": "complete_prefix",
+      "pass": true,
+      "expected_error": null,
+      "error": null,
+      "exception": null
+    },
+    {
+      "name": "prefix_E",
+      "group": "complete_prefix",
+      "pass": true,
+      "expected_error": null,
+      "error": null,
+      "exception": null
+    },
+    {
+      "name": "prefix_F",
+      "group": "complete_prefix",
+      "pass": true,
+      "expected_error": null,
+      "error": null,
+      "exception": null
+    },
+    {
+      "name": "extra_object",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_SCOPE_OBJECT_SET",
+      "error": "R10_GRAPH_SCOPE_OBJECT_SET",
+      "exception": "Halt"
+    },
+    {
+      "name": "missing_object",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_OBJECT_MISSING",
+      "error": "R10_GRAPH_OBJECT_MISSING",
+      "exception": "Halt"
+    },
+    {
+      "name": "missing_pin",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PIN_SET",
+      "error": "R10_GRAPH_PIN_SET",
+      "exception": "Halt"
+    },
+    {
+      "name": "census_missing",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_CENSUS:F",
+      "error": "R10_GRAPH_CENSUS:F",
+      "exception": "Halt"
+    },
+    {
+      "name": "census_reordered",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_CENSUS:F",
+      "error": "R10_GRAPH_CENSUS:F",
+      "exception": "Halt"
+    },
+    {
+      "name": "receipt_pin_wrong",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_RECEIPT",
+      "error": "R10_GRAPH_RECEIPT",
+      "exception": "Halt"
+    },
+    {
+      "name": "envelope_pin_wrong",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_ENVELOPE_PIN",
+      "error": "R10_GRAPH_ENVELOPE_PIN",
+      "exception": "Halt"
+    },
+    {
+      "name": "authority_pin_wrong",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_AUTHORITY_PIN",
+      "error": "R10_GRAPH_AUTHORITY_PIN",
+      "exception": "Halt"
+    },
+    {
+      "name": "prefix_reversed_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PREFIX:F",
+      "error": "R10_GRAPH_PREFIX:F",
+      "exception": "Halt"
+    },
+    {
+      "name": "prefix_skipped_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PREFIX:F",
+      "error": "R10_GRAPH_PREFIX:F",
+      "exception": "Halt"
+    },
+    {
+      "name": "owner_anchor_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "exception": "Halt"
+    },
+    {
+      "name": "prior_catalog_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PRIOR_CATALOG:L0",
+      "error": "R10_GRAPH_PRIOR_CATALOG:L0",
+      "exception": "Halt"
+    },
+    {
+      "name": "index_prefix_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PRIOR_PARITY:F",
+      "error": "R10_GRAPH_PRIOR_PARITY:F",
+      "exception": "Halt"
+    },
+    {
+      "name": "raw_authority_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_RAW_PARITY",
+      "error": "R10_GRAPH_RAW_PARITY",
+      "exception": "Halt"
+    },
+    {
+      "name": "true_lock_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "SCHEMA_CONST:$/all_certified",
+      "error": "SCHEMA_CONST:$/all_certified",
+      "exception": "Halt"
+    },
+    {
+      "name": "external_index_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_EXTERNAL_INDEX",
+      "error": "R10_GRAPH_EXTERNAL_INDEX",
+      "exception": "Halt"
+    },
+    {
+      "name": "noncanonical_manifest",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_NONCANONICAL",
+      "error": "R10_GRAPH_NONCANONICAL",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_''",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'/abs'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'../a'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'a/../b'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'a//b'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'a/'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'a\\\\b'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'C:foo'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'a.'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'a '",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'CON'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'a/NUL.txt'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'a\\n'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'a\\x00'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "bad_path_'a?b'",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH",
+      "error": "R10_GRAPH_PATH",
+      "exception": "Halt"
+    },
+    {
+      "name": "rows_A_a",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH_COLLISION",
+      "error": "R10_GRAPH_PATH_COLLISION",
+      "exception": "Halt"
+    },
+    {
+      "name": "rows_a_a/b",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH_PREFIX",
+      "error": "R10_GRAPH_PATH_PREFIX",
+      "exception": "Halt"
+    },
+    {
+      "name": "rows_A/b_a",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PATH_PREFIX",
+      "error": "R10_GRAPH_PATH_PREFIX",
+      "exception": "Halt"
+    },
+    {
+      "name": "rows_b_a",
+      "group": "path",
+      "pass": true,
+      "expected_error": "R10_GRAPH_MEMBER_ORDER",
+      "error": "R10_GRAPH_MEMBER_ORDER",
+      "exception": "Halt"
+    },
+    {
+      "name": "same_sha_different_size",
+      "group": "custody",
+      "pass": true,
+      "expected_error": "R10_GRAPH_COLLISION",
+      "error": "R10_GRAPH_COLLISION",
+      "exception": "Halt"
+    },
+    {
+      "name": "same_pair_different_bytes",
+      "group": "custody",
+      "pass": true,
+      "expected_error": "R10_GRAPH_COLLISION",
+      "error": "R10_GRAPH_COLLISION",
+      "exception": "Halt"
+    },
+    {
+      "name": "duplicate_exact",
+      "group": "custody",
+      "pass": true,
+      "expected_error": null,
+      "error": null,
+      "exception": null
+    },
+    {
+      "name": "object_bad_hash",
+      "group": "custody",
+      "pass": true,
+      "expected_error": "R10_GRAPH_OBJECT_HASH",
+      "error": "R10_GRAPH_OBJECT_HASH",
+      "exception": "Halt"
+    },
+    {
+      "name": "object_bad_len",
+      "group": "custody",
+      "pass": true,
+      "expected_error": "R10_GRAPH_OBJECT_SIZE",
+      "error": "R10_GRAPH_OBJECT_SIZE",
+      "exception": "Halt"
+    },
+    {
+      "name": "object_cap",
+      "group": "custody",
+      "pass": true,
+      "expected_error": "R10_GRAPH_CUSTODY_CAP",
+      "error": "R10_GRAPH_CUSTODY_CAP",
+      "exception": "Halt"
+    },
+    {
+      "name": "byte_cap",
+      "group": "custody",
+      "pass": true,
+      "expected_error": "R10_GRAPH_CUSTODY_CAP",
+      "error": "R10_GRAPH_CUSTODY_CAP",
+      "exception": "Halt"
+    },
+    {
+      "name": "acquisition_cap",
+      "group": "custody",
+      "pass": true,
+      "expected_error": "R10_GRAPH_CUSTODY_CAP",
+      "error": "R10_GRAPH_CUSTODY_CAP",
+      "exception": "Halt"
+    },
+    {
+      "name": "schema_pin_bad",
+      "group": "schema",
+      "pass": true,
+      "expected_error": "R10_BIND_RAW",
+      "error": "R10_BIND_RAW",
+      "exception": "Halt"
+    },
+    {
+      "name": "acquired_cap",
+      "group": "custody",
+      "pass": true,
+      "expected_error": "R10_GRAPH_ACQUIRED_CAP",
+      "error": "R10_GRAPH_ACQUIRED_CAP",
+      "exception": "Halt"
+    },
+    {
+      "name": "compare_cap",
+      "group": "custody",
+      "pass": true,
+      "expected_error": "R10_GRAPH_COMPARE_CAP",
+      "error": "R10_GRAPH_COMPARE_CAP",
+      "exception": "Halt"
+    },
+    {
+      "name": "owner_scope_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_OWNER_SCOPE",
+      "error": "R10_GRAPH_OWNER_SCOPE",
+      "exception": "Halt"
+    },
+    {
+      "name": "owner_identity_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_OWNER_BINDING:L1",
+      "error": "R10_GRAPH_OWNER_BINDING:L1",
+      "exception": "Halt"
+    },
+    {
+      "name": "duplicate_run",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_TAG_RUN",
+      "error": "R10_GRAPH_TAG_RUN",
+      "exception": "Halt"
+    },
+    {
+      "name": "prior_alias_resealed",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PRIOR_PATH:L0",
+      "error": "R10_GRAPH_PRIOR_PATH:L0",
+      "exception": "Halt"
+    },
+    {
+      "name": "census_type",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_ID",
+      "error": "R10_GRAPH_ID",
+      "exception": "Halt"
+    },
+    {
+      "name": "reserved_ref",
+      "group": "graph",
+      "pass": true,
+      "expected_error": "R10_GRAPH_RESERVED_REFS",
+      "error": "R10_GRAPH_RESERVED_REFS",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_L1_L0",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_B_L0",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_B_L1",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L1",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L1",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_C_L0",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_C_L1",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L1",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L1",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_C_B",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:B",
+      "error": "J_PRIOR_GRAPH_ANCHOR:B",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_D_L0",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_D_L1",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L1",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L1",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_D_B",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:B",
+      "error": "J_PRIOR_GRAPH_ANCHOR:B",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_D_C",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:C",
+      "error": "J_PRIOR_GRAPH_ANCHOR:C",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_E_L0",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_E_L1",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L1",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L1",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_E_B",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:B",
+      "error": "J_PRIOR_GRAPH_ANCHOR:B",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_E_C",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:C",
+      "error": "J_PRIOR_GRAPH_ANCHOR:C",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_E_D",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:D",
+      "error": "J_PRIOR_GRAPH_ANCHOR:D",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_F_L0",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L0",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_F_L1",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:L1",
+      "error": "J_PRIOR_GRAPH_ANCHOR:L1",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_F_B",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:B",
+      "error": "J_PRIOR_GRAPH_ANCHOR:B",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_F_C",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:C",
+      "error": "J_PRIOR_GRAPH_ANCHOR:C",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_F_D",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:D",
+      "error": "J_PRIOR_GRAPH_ANCHOR:D",
+      "exception": "Halt"
+    },
+    {
+      "name": "edge_F_E",
+      "group": "edge_adversaries",
+      "pass": true,
+      "expected_error": "J_PRIOR_GRAPH_ANCHOR:E",
+      "error": "J_PRIOR_GRAPH_ANCHOR:E",
+      "exception": "Halt"
+    },
+    {
+      "name": "publication_valid",
+      "group": "publication",
+      "pass": true,
+      "expected_error": null,
+      "error": null,
+      "exception": null
+    },
+    {
+      "name": "publication_wrong_receipt",
+      "group": "publication",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PUBLICATION_BINDING",
+      "error": "R10_GRAPH_PUBLICATION_BINDING",
+      "exception": "Halt"
+    },
+    {
+      "name": "publication_wrong_pin",
+      "group": "publication",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PUBLICATION_PIN",
+      "error": "R10_GRAPH_PUBLICATION_PIN",
+      "exception": "Halt"
+    },
+    {
+      "name": "publication_credit_true",
+      "group": "publication",
+      "pass": true,
+      "expected_error": "SCHEMA_CONST:$/certification_credit",
+      "error": "SCHEMA_CONST:$/certification_credit",
+      "exception": "Halt"
+    },
+    {
+      "name": "publication_missing_id",
+      "group": "publication",
+      "pass": true,
+      "expected_error": "R10_GRAPH_PUBLICATION_PIN",
+      "error": "R10_GRAPH_PUBLICATION_PIN",
+      "exception": "Halt"
+    },
+    {
+      "name": "owner_extra_field",
+      "group": "owner",
+      "pass": true,
+      "expected_error": "R10_GRAPH_OWNER_SHAPE",
+      "error": "R10_GRAPH_OWNER_SHAPE",
+      "exception": "Halt"
+    },
+    {
+      "name": "owner_credit_true",
+      "group": "owner",
+      "pass": true,
+      "expected_error": "R10_GRAPH_OWNER_SCOPE",
+      "error": "R10_GRAPH_OWNER_SCOPE",
+      "exception": "Halt"
+    }
+  ],
+  "total": 88,
+  "passed": 88,
+  "groups": {
+    "complete_prefix": 7,
+    "graph": 23,
+    "path": 19,
+    "custody": 10,
+    "schema": 1,
+    "edge_adversaries": 21,
+    "publication": 5,
+    "owner": 2
+  },
+  "positive_prefixes": [
+    {
+      "tag": "L0",
+      "status": "SYNTHETIC_TRANSPORT_PARITY_ONLY_NOT_ACCEPTED",
+      "root": "L0",
+      "nodes": 1,
+      "edges": 0,
+      "member_rows": 24,
+      "ref_rows": 84,
+      "distinct_objects": 8,
+      "external_publication_record_checked": false,
+      "certification_credit": false,
+      "all_certified": false,
+      "retry_authorized": false,
+      "custody_counts": [
+        26,
+        8,
+        23633,
+        24263,
+        1260
+      ]
+    },
+    {
+      "tag": "L1",
+      "status": "SYNTHETIC_TRANSPORT_PARITY_ONLY_NOT_ACCEPTED",
+      "root": "L1",
+      "nodes": 2,
+      "edges": 1,
+      "member_rows": 52,
+      "ref_rows": 182,
+      "distinct_objects": 16,
+      "external_publication_record_checked": false,
+      "certification_credit": false,
+      "all_certified": false,
+      "retry_authorized": false,
+      "custody_counts": [
+        57,
+        16,
+        52231,
+        64405,
+        24348
+      ]
+    },
+    {
+      "tag": "B",
+      "status": "SYNTHETIC_TRANSPORT_PARITY_ONLY_NOT_ACCEPTED",
+      "root": "B",
+      "nodes": 3,
+      "edges": 3,
+      "member_rows": 84,
+      "ref_rows": 294,
+      "distinct_objects": 24,
+      "external_publication_record_checked": false,
+      "certification_credit": false,
+      "all_certified": false,
+      "retry_authorized": false,
+      "custody_counts": [
+        92,
+        24,
+        85223,
+        121017,
+        71588
+      ]
+    },
+    {
+      "tag": "C",
+      "status": "SYNTHETIC_TRANSPORT_PARITY_ONLY_NOT_ACCEPTED",
+      "root": "C",
+      "nodes": 4,
+      "edges": 6,
+      "member_rows": 120,
+      "ref_rows": 420,
+      "distinct_objects": 32,
+      "external_publication_record_checked": false,
+      "certification_credit": false,
+      "all_certified": false,
+      "retry_authorized": false,
+      "custody_counts": [
+        131,
+        32,
+        122619,
+        195294,
+        145350
+      ]
+    },
+    {
+      "tag": "D",
+      "status": "SYNTHETIC_TRANSPORT_PARITY_ONLY_NOT_ACCEPTED",
+      "root": "D",
+      "nodes": 5,
+      "edges": 10,
+      "member_rows": 160,
+      "ref_rows": 560,
+      "distinct_objects": 40,
+      "external_publication_record_checked": false,
+      "certification_credit": false,
+      "all_certified": false,
+      "retry_authorized": false,
+      "custody_counts": [
+        174,
+        40,
+        164418,
+        288433,
+        248030
+      ]
+    },
+    {
+      "tag": "E",
+      "status": "SYNTHETIC_TRANSPORT_PARITY_ONLY_NOT_ACCEPTED",
+      "root": "E",
+      "nodes": 6,
+      "edges": 15,
+      "member_rows": 204,
+      "ref_rows": 715,
+      "distinct_objects": 48,
+      "external_publication_record_checked": false,
+      "certification_credit": false,
+      "all_certified": false,
+      "retry_authorized": false,
+      "custody_counts": [
+        221,
+        48,
+        210741,
+        401751,
+        382020
+      ]
+    },
+    {
+      "tag": "F",
+      "status": "SYNTHETIC_TRANSPORT_PARITY_ONLY_NOT_ACCEPTED",
+      "root": "F",
+      "nodes": 7,
+      "edges": 21,
+      "member_rows": 252,
+      "ref_rows": 884,
+      "distinct_objects": 56,
+      "external_publication_record_checked": false,
+      "certification_credit": false,
+      "all_certified": false,
+      "retry_authorized": false,
+      "custody_counts": [
+        272,
+        56,
+        261477,
+        536454,
+        549954
+      ]
+    }
+  ],
+  "elapsed_local_s": 31.936745938000968,
+  "qualification": "Actual schema-valid synthetic structure only; no capture, functional roles, owner authentication, host qualification or graph acceptance."
+}
