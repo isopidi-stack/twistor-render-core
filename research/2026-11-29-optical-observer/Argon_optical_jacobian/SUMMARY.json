@@ -1,0 +1,107 @@
+{
+  "tests": {
+    "collimated": 270,
+    "robinson": 48,
+    "chain": 229
+  },
+  "max_scaled_fd_error": {
+    "collimated": 6.46609051900926e-49,
+    "robinson": 5.184440536381512e-59,
+    "chain": 4.2806674286118626e-78
+  },
+  "max_closed_form_singular_error": 2.9382858179589613e-16,
+  "pre_max_anisotropy": 1.0000000000000004,
+  "post_max_anisotropy": 4.39734701834057,
+  "periodic_eigenvalues": [
+    7.872983346207417,
+    0.12701665379258298
+  ],
+  "bounce_20_ratio": 7.872983346207417,
+  "longest_chain_final": {
+    "exponent": 240,
+    "bounce": 81,
+    "sphere": 0,
+    "direction_singular": [
+      1.0739625283965833e+72,
+      9.526166291670441e+71
+    ],
+    "fd_rel": 5.487263018548142e-82
+  },
+  "finite_footprints": [
+    {
+      "name": "normal",
+      "center": "0",
+      "halfwidth": "1/25",
+      "observer_z": "-2",
+      "counts": {
+        "hit": 1024,
+        "miss": 0,
+        "unresolved": 0
+      },
+      "nodes": 69,
+      "checks": 468,
+      "max_sample_over_bound": 0.36474747367816746,
+      "max_accepted_bound": 9.636513267597207e-05
+    },
+    {
+      "name": "oblique",
+      "center": "1/2",
+      "halfwidth": "1/25",
+      "observer_z": "-2",
+      "counts": {
+        "hit": 0,
+        "miss": 0,
+        "unresolved": 1024
+      },
+      "nodes": 1365,
+      "checks": 0,
+      "max_sample_over_bound": 0,
+      "max_accepted_bound": 0.0
+    },
+    {
+      "name": "grazing",
+      "center": "99/100",
+      "halfwidth": "1/1000",
+      "observer_z": "2",
+      "counts": {
+        "hit": 1024,
+        "miss": 0,
+        "unresolved": 0
+      },
+      "nodes": 85,
+      "checks": 576,
+      "max_sample_over_bound": 0.2639852267995075,
+      "max_accepted_bound": 4.466009605747857e-05
+    },
+    {
+      "name": "silhouette",
+      "center": "999/1000",
+      "halfwidth": "1/250",
+      "observer_z": "2",
+      "counts": {
+        "hit": 32,
+        "miss": 382,
+        "unresolved": 610
+      },
+      "nodes": 885,
+      "checks": 288,
+      "max_sample_over_bound": 0.3346785110071467,
+      "max_accepted_bound": 9.55657685554169e-05
+    },
+    {
+      "name": "oblique_depth7",
+      "center": "1/2",
+      "halfwidth": "1/25",
+      "observer_z": "-2",
+      "counts": {
+        "hit": 16384,
+        "miss": 0,
+        "unresolved": 0
+      },
+      "nodes": 9381,
+      "checks": 63324,
+      "max_sample_over_bound": 0.34049308214498203,
+      "max_accepted_bound": 9.998836765183288e-05
+    }
+  ]
+}

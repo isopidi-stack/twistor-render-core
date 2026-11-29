@@ -1,0 +1,19 @@
+{
+  "optical_observations": 205,
+  "reference_repeat_agreement": true,
+  "max_optical_log_error_bits": 3.410605131648481e-13,
+  "max_rotated_chart_log_error_bits": 5.400124791776761e-13,
+  "dense_failures_at_1e_6_bits": 176,
+  "synthetic_forward_cases": 24,
+  "max_synthetic_log_error_bits": 5.3290705182007514e-14,
+  "max_anisotropic_log_error_bits": 9.78417347141658e-12,
+  "max_ordinary_metric_defect": 0.07991469396917267,
+  "max_metric_exp_defect": 4.440968330811577e-16,
+  "max_metric_cayley_defect": 7.771563894981521e-16,
+  "exact_metric_cases": 32,
+  "exact_symbolic_mode_steps": 400,
+  "loop_cases": 24,
+  "loop_max_float_defect": 2.3628857096156955e+20,
+  "dense_median_s": 0.008690971000760328,
+  "exterior_median_s": 0.05156801699922653
+}

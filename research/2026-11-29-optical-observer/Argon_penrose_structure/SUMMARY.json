@@ -1,0 +1,63 @@
+{
+  "structure_cases": 48,
+  "max_structure_errors": {
+    "local_symplectic_defect": "1.389679439967234943829668233074580505828729294159403893294784290468730304878046820642140462511785396E-99",
+    "reciprocal_singular_error": "9.414691248821327E-14",
+    "pullback_error": "8.572405434617062366618376612290057195889324961170989959113443824207244769300536467565860163951290222E-101",
+    "twist_formula_error": "4.286202717308531183309188306145028597944662480585494979556721912103622384650268233782930081975645111E-101",
+    "fd_rel": "1.5173593552260223E-58"
+  },
+  "chain_steps": 205,
+  "max_float_product_defect": 2.1669421516555998e+128,
+  "max_high_precision_product_defect": "1.756732458302711411075105246407865883140397770407895560930907303670582269065246875942907739016790156766494082530516173162585712999803687522183914379154141756471597334856024775805883208359829357205655331966070442499669121895994249618647371665330690431E-106",
+  "historical": {
+    "baseline": {
+      "cases": 52,
+      "first_pass": 4,
+      "trials": 170,
+      "seconds": 0.45278452999991714,
+      "bounce_work": 4622,
+      "sum_final_bits": 22016
+    },
+    "predicted": {
+      "cases": 52,
+      "first_pass": 10,
+      "trials": 98,
+      "seconds": 0.26501301999087445,
+      "bounce_work": 3278,
+      "sum_final_bits": 18240
+    }
+  },
+  "heldout": {
+    "doubling": {
+      "cases": 32,
+      "first_pass": 0,
+      "trials": 110,
+      "seconds": 0.2656102380169614,
+      "bounce_work": 3198,
+      "sum_final_bits": 14336
+    },
+    "physical_gain": {
+      "cases": 32,
+      "first_pass": 4,
+      "trials": 60,
+      "seconds": 0.15289070298968,
+      "bounce_work": 2185,
+      "sum_final_bits": 11904
+    },
+    "wrapping_allowance": {
+      "cases": 32,
+      "first_pass": 32,
+      "trials": 32,
+      "seconds": 0.11103342900241842,
+      "bounce_work": 1320,
+      "sum_final_bits": 11392
+    }
+  },
+  "spinor_cases": 4096,
+  "spinor_max_errors": {
+    "direction_error": 7.771561172376096e-16,
+    "overlap_error": 1.1102230246251565e-15,
+    "involution_error": 4.461183003918361e-16
+  }
+}

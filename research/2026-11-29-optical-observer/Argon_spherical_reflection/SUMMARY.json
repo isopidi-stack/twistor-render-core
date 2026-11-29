@@ -1,0 +1,178 @@
+{
+  "cases": 163,
+  "targeted_found": 7,
+  "selection_attempts": 20000,
+  "reference_reflections": 913,
+  "reference_converged": 163,
+  "component_inclusions": 14474,
+  "exact_axial_moment_zero_checks": 184,
+  "degenerate_interval_reference_agreements": 12,
+  "local_moment_component_checks": 2739,
+  "translated_moment_component_checks": 2616,
+  "center_changes_with_nonidentical_moment": 872,
+  "rotated_itinerary_checks": 14,
+  "max_local_reference_residual": "2.133417097e-401",
+  "max_translation_reference_residual": "3.200125646e-401",
+  "methods": {
+    "cart": {
+      "total": 163,
+      "escaped": 163,
+      "unresolved": 0,
+      "max_reflections": 81
+    },
+    "line": {
+      "total": 163,
+      "escaped": 163,
+      "unresolved": 0,
+      "max_reflections": 81
+    },
+    "radial": {
+      "total": 14,
+      "escaped": 14,
+      "unresolved": 0,
+      "max_reflections": 81
+    },
+    "ratio": {
+      "total": 14,
+      "escaped": 14,
+      "unresolved": 0,
+      "max_reflections": 81
+    }
+  },
+  "beam_reference_point_checks": 570,
+  "beam_reference_component_checks": 1710,
+  "combined": [
+    {
+      "center": [
+        "1/4096",
+        "3/16384"
+      ],
+      "half": [
+        "1/8192",
+        "1/8192"
+      ],
+      "resolved_by_method": {
+        "cart": 227,
+        "line": 181,
+        "radial": 181,
+        "ratio": 239
+      },
+      "combined_resolved": 239,
+      "denominator": 256,
+      "overlap_checks": 589
+    },
+    {
+      "center": [
+        "1/18446744073709551616",
+        "3/73786976294838206464"
+      ],
+      "half": [
+        "1/1208925819614629174706176",
+        "1/1208925819614629174706176"
+      ],
+      "resolved_by_method": {
+        "cart": 256,
+        "line": 256,
+        "radial": 256,
+        "ratio": 256
+      },
+      "combined_resolved": 256,
+      "denominator": 256,
+      "overlap_checks": 768
+    },
+    {
+      "center": [
+        "1/18446744073709551616",
+        "3/73786976294838206464"
+      ],
+      "half": [
+        "1/4722366482869645213696",
+        "1/4722366482869645213696"
+      ],
+      "resolved_by_method": {
+        "cart": 256,
+        "line": 0,
+        "radial": 0,
+        "ratio": 256
+      },
+      "combined_resolved": 256,
+      "denominator": 256,
+      "overlap_checks": 256
+    },
+    {
+      "center": [
+        "1/18446744073709551616",
+        "3/73786976294838206464"
+      ],
+      "half": [
+        "1/18446744073709551616",
+        "1/18446744073709551616"
+      ],
+      "resolved_by_method": {
+        "cart": 227,
+        "line": 0,
+        "radial": 0,
+        "ratio": 237
+      },
+      "combined_resolved": 237,
+      "denominator": 256,
+      "overlap_checks": 227
+    }
+  ],
+  "multisphere_reference_distinct_counts": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "max_point_reflections": 81,
+  "guards": {
+    "tangent": {
+      "cart": {
+        "status": "unresolved",
+        "bounces": 0,
+        "reason": "hit/tangent"
+      },
+      "line": {
+        "status": "unresolved",
+        "bounces": 0,
+        "reason": "hit/tangent"
+      }
+    },
+    "miss": {
+      "cart": {
+        "status": "escaped",
+        "bounces": 0,
+        "reason": null
+      },
+      "line": {
+        "status": "escaped",
+        "bounces": 0,
+        "reason": null
+      }
+    },
+    "hit": {
+      "cart": {
+        "status": "escaped",
+        "bounces": 1,
+        "reason": null
+      },
+      "line": {
+        "status": "escaped",
+        "bounces": 1,
+        "reason": null
+      }
+    },
+    "periodic_cart": {
+      "status": "limit",
+      "bounces": 120
+    },
+    "periodic_line": {
+      "status": "limit",
+      "bounces": 120
+    }
+  }
+}
