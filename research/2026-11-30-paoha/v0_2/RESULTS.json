@@ -1,0 +1,153 @@
+{
+  "counts": {
+    "point_paths": 82,
+    "event_components": 868,
+    "symplectic_enclosures": 1984,
+    "event_derivatives": 3450,
+    "color_derivatives": 324,
+    "color_values": 81,
+    "reference_degenerate_residual": 22,
+    "grazing_derivative": 9,
+    "exact_tangency_refusal": 2,
+    "beam_prefix_samples": 480,
+    "beam_escape_samples": 324,
+    "beam_color_samples": 324,
+    "beam_derivative_samples": 648,
+    "unresolved_color_samples": 156
+  },
+  "point_cases": 82,
+  "unresolved_points": [],
+  "point_bounce_histogram": {
+    "1": 67,
+    "2": 7,
+    "3": 1,
+    "4": 2,
+    "5": 1,
+    "6": 2,
+    "7": 1,
+    "8": 1
+  },
+  "max_point_event_width": 1.3568785071364696e-14,
+  "max_point_derivative_width": 2.001329833592823e-07,
+  "grazing": [
+    {
+      "k": 20,
+      "tries": [
+        [
+          96,
+          "enclosed",
+          9.139225922779492e-27
+        ]
+      ],
+      "abs_derivative": "1448.14950886674488"
+    },
+    {
+      "k": 40,
+      "tries": [
+        [
+          96,
+          "enclosed",
+          9.35848032648555e-24
+        ]
+      ],
+      "abs_derivative": "1482910.40037387289"
+    },
+    {
+      "k": 80,
+      "tries": [
+        [
+          96,
+          "enclosed",
+          3.8147190936467975e-06
+        ],
+        [
+          192,
+          "enclosed",
+          1.238584558237967e-46
+        ]
+      ],
+      "abs_derivative": "1554944255987.73744"
+    },
+    {
+      "k": 160,
+      "tries": [
+        [
+          96,
+          "visibility/tangency"
+        ],
+        [
+          192,
+          "enclosed",
+          5.82076609185496e-11
+        ],
+        [
+          384,
+          "enclosed",
+          2.1695332992441188e-92
+        ]
+      ],
+      "abs_derivative": "1.70967929000201843e+24"
+    },
+    {
+      "k": 240,
+      "tries": [
+        [
+          96,
+          "visibility/tangency"
+        ],
+        [
+          192,
+          "visibility/tangency"
+        ],
+        [
+          384,
+          "enclosed",
+          1.1210387714598537e-44
+        ]
+      ],
+      "abs_derivative": "1.87981225912503525e+36"
+    },
+    {
+      "k": 360,
+      "tries": [
+        [
+          96,
+          "visibility/tangency"
+        ],
+        [
+          192,
+          "visibility/tangency"
+        ],
+        [
+          384,
+          "enclosed",
+          1.4901161526914574e-08
+        ],
+        [
+          768,
+          "enclosed",
+          6.979873500079798e-178
+        ]
+      ],
+      "abs_derivative": "2.16727597816883175e+54"
+    }
+  ],
+  "beam": {
+    "nodes": 213,
+    "leaves": 160,
+    "area_by_status": {
+      "escape": "51/64",
+      "visibility/tangency": "13/64"
+    },
+    "average_color_interval": [
+      "3704076493088730661928733113523/10141204801825835211973625643008",
+      "5930068068645812789446211247309/10141204801825835211973625643008"
+    ],
+    "average_color_float": [
+      0.36525014191823085,
+      0.5847498580817692
+    ],
+    "elapsed_seconds": 0.9246884879999584
+  },
+  "total_seconds": 1.5737596550000035
+}

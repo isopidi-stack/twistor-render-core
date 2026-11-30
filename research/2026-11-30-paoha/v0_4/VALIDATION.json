@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "root": 216,
+    "offset_integrand": 216,
+    "radius_integrand": 216,
+    "global_area": 3,
+    "global_offset_derivative": 3,
+    "global_radius_derivative": 3,
+    "rectangle_area": 3
+  },
+  "errors": [],
+  "reference": {
+    "area": 0.025032454774609077,
+    "d_offset": -0.00023565094389721428,
+    "d_radius": 0.06314490738103251,
+    "finite_difference_step": 5e-06,
+    "step_halving_changes": [
+      3.642919299551295e-12,
+      6.2450045135165055e-12
+    ]
+  },
+  "dense": {
+    "points": 262144,
+    "mismatches": 0,
+    "sample_fraction": 0.0250396728515625
+  }
+}

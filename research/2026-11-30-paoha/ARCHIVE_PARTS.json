@@ -1,0 +1,483 @@
+[
+  {
+    "name": "Argon_bounded_projective_silhouette_20261129.zip",
+    "bytes": 94438,
+    "sha256": "dec943614cc3e5ef1097f912bbc30f7baabf8c6345002e8a3db2490879fab600",
+    "git_blob": "aebb369676636df5fdcf20894b3884bce0326baf",
+    "parts": [
+      {
+        "path": "archives/Argon_bounded_projective_silhouette_20261129.zip",
+        "bytes": 94438,
+        "sha256": "dec943614cc3e5ef1097f912bbc30f7baabf8c6345002e8a3db2490879fab600",
+        "git_blob": "aebb369676636df5fdcf20894b3884bce0326baf",
+        "start_line": 1,
+        "max_lines": 246,
+        "base64_length": 125920
+      }
+    ]
+  },
+  {
+    "name": "Argon_projective_occlusion_20261129.zip",
+    "bytes": 361991,
+    "sha256": "6d71be79fef975af88ef68df4f2f1eb546572e6f90d529b209dab85444baa9e8",
+    "git_blob": "5bbdbfe83713a23feb0274138dbc1ae6f094785b",
+    "parts": [
+      {
+        "path": "archives/Argon_projective_occlusion_20261129.zip.part000",
+        "bytes": 192000,
+        "sha256": "3ab9b9ceaa65ea39f393dcbfdc6c70fe375d3cb0d1287ac84fb1629140b944a9",
+        "git_blob": "ee03b3473080bf7a6535290a780d47f1bb29480e",
+        "start_line": 247,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Argon_projective_occlusion_20261129.zip.part001",
+        "bytes": 169991,
+        "sha256": "304ff1d5b1faed36fd3c1abecb5375c973785d8f53d448d83413c645062a832f",
+        "git_blob": "eddd0b21941720f54f3cfef8d7361ecdd0df84b9",
+        "start_line": 747,
+        "max_lines": 443,
+        "base64_length": 226656
+      }
+    ]
+  },
+  {
+    "name": "Argon_projective_mirror_20261129.zip",
+    "bytes": 390111,
+    "sha256": "dbaac8b60444cf365b30770abfdffddc209d06811e19e5ebbdbbd304d9af7e34",
+    "git_blob": "13b50b2efcdefea58641c11352da13f3e5caf37f",
+    "parts": [
+      {
+        "path": "archives/Argon_projective_mirror_20261129.zip.part000",
+        "bytes": 192000,
+        "sha256": "0880b0b69c9ed721d30e63d6f2a3a1ae9b1775028e10741fe6d8acf79d85ec27",
+        "git_blob": "b94fe592c1d4d7e93217e7803e501abc66fb6c15",
+        "start_line": 1190,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Argon_projective_mirror_20261129.zip.part001",
+        "bytes": 192000,
+        "sha256": "fcca5f199bb051978bb810efc114db5e58037e9b2c26f10cf559454a7f46bd0c",
+        "git_blob": "bedab52336b90a822c835afeac746e9cf49e338e",
+        "start_line": 1690,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Argon_projective_mirror_20261129.zip.part002",
+        "bytes": 6111,
+        "sha256": "75c1b244a0c25e763092279ef8cba25c56a66ec44ecc206a399240484b76f502",
+        "git_blob": "680047bf8936019e54b232e8e36171ab8c6ebe33",
+        "start_line": 2190,
+        "max_lines": 16,
+        "base64_length": 8148
+      }
+    ]
+  },
+  {
+    "name": "Argon_ordered_optical_paths_20261129.zip",
+    "bytes": 128504,
+    "sha256": "b592b9c03b96d116c74a8876162359564913c3321341f5650aab0b08d45b92da",
+    "git_blob": "9e1749d680e17da0d40e3801d7d49df2ec7e1e3c",
+    "parts": [
+      {
+        "path": "archives/Argon_ordered_optical_paths_20261129.zip",
+        "bytes": 128504,
+        "sha256": "b592b9c03b96d116c74a8876162359564913c3321341f5650aab0b08d45b92da",
+        "git_blob": "9e1749d680e17da0d40e3801d7d49df2ec7e1e3c",
+        "start_line": 2206,
+        "max_lines": 335,
+        "base64_length": 171340
+      }
+    ]
+  },
+  {
+    "name": "Penrose_Argon_Optical_History_Algebra_v0_1.zip",
+    "bytes": 13623,
+    "sha256": "c15a72572bc02bfa1e69e926d19d2fb89498c57ebfdcc961c2fac24d1290410e",
+    "git_blob": "2a5a51cedd4ccd1dea0bb20fd3148124deb66347",
+    "parts": [
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_1.zip",
+        "bytes": 13623,
+        "sha256": "c15a72572bc02bfa1e69e926d19d2fb89498c57ebfdcc961c2fac24d1290410e",
+        "git_blob": "2a5a51cedd4ccd1dea0bb20fd3148124deb66347",
+        "start_line": 2541,
+        "max_lines": 36,
+        "base64_length": 18164
+      }
+    ]
+  },
+  {
+    "name": "Penrose_Argon_Optical_History_Algebra_v0_2.zip",
+    "bytes": 135378,
+    "sha256": "8c75e493bb6c2124697e31cada336c786072d7c7bdf6cde5ad8db90a49b6600b",
+    "git_blob": "370904ddc96480d08a75bea59f2a7e1ea7587f1f",
+    "parts": [
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_2.zip",
+        "bytes": 135378,
+        "sha256": "8c75e493bb6c2124697e31cada336c786072d7c7bdf6cde5ad8db90a49b6600b",
+        "git_blob": "370904ddc96480d08a75bea59f2a7e1ea7587f1f",
+        "start_line": 2577,
+        "max_lines": 353,
+        "base64_length": 180504
+      }
+    ]
+  },
+  {
+    "name": "Penrose_Argon_Optical_History_Algebra_v0_3.zip",
+    "bytes": 73651,
+    "sha256": "5809204b3e83c7524ba60a2c5f10b75ebe8340d4895cf3bf4133b7720a58cfc0",
+    "git_blob": "2c4d857ce012e783f476818415fc46a0e03a8946",
+    "parts": [
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_3.zip",
+        "bytes": 73651,
+        "sha256": "5809204b3e83c7524ba60a2c5f10b75ebe8340d4895cf3bf4133b7720a58cfc0",
+        "git_blob": "2c4d857ce012e783f476818415fc46a0e03a8946",
+        "start_line": 2930,
+        "max_lines": 192,
+        "base64_length": 98204
+      }
+    ]
+  },
+  {
+    "name": "Penrose_Argon_Optical_History_Algebra_v0_4.zip",
+    "bytes": 802940,
+    "sha256": "6ad2530fc64137f7128515d9d3e198151966e973234e7d12623f3ad926026999",
+    "git_blob": "eb92c8bb2f6704286039f0087285ad4ced5ffccb",
+    "parts": [
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_4.zip.part000",
+        "bytes": 192000,
+        "sha256": "4af000d0e4b5a08caf14a9c84b8f3ad00ebb724ad609a1866a9711c01d606556",
+        "git_blob": "5ebaafb97e49b00f879008a26d019edec4e6e8f6",
+        "start_line": 3122,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_4.zip.part001",
+        "bytes": 192000,
+        "sha256": "2d303d1ad1b3e14c2531a86f513a8793de4289b489402269b1277d198b10e7bf",
+        "git_blob": "488aef71a311e98959cd5d86d6f29525dab471dd",
+        "start_line": 3622,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_4.zip.part002",
+        "bytes": 192000,
+        "sha256": "72024225426dd0302f75227a8ed8e66fd93a026221f1d9268d4ae8cd7675a749",
+        "git_blob": "6498b293ed9378833aedcedfa8d04c34e188e2ce",
+        "start_line": 4122,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_4.zip.part003",
+        "bytes": 192000,
+        "sha256": "7685a488aef4c8587b0c8e3de79e95e27faf3e810c8de88d6ed30822c14769b3",
+        "git_blob": "e9af0dc7506bfa7ff4c78aef04d6c6166cb7d471",
+        "start_line": 4622,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_4.zip.part004",
+        "bytes": 34940,
+        "sha256": "cc85dce5eb450ca95b511ebbbfe9c47dcb623722b4c51b041f747dcfbc182352",
+        "git_blob": "aff4cdf1610c938215f9791c7a05a0064cfd768a",
+        "start_line": 5122,
+        "max_lines": 91,
+        "base64_length": 46588
+      }
+    ]
+  },
+  {
+    "name": "Penrose_Argon_Optical_History_Algebra_v0_5.zip",
+    "bytes": 38016,
+    "sha256": "e0124e39ebf11526bde9f2050f5bb981b6a016e37384867ed8c01b532e02556b",
+    "git_blob": "725bfaea7e1bb653512bbeac92dfe81be4f93cf3",
+    "parts": [
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_5.zip",
+        "bytes": 38016,
+        "sha256": "e0124e39ebf11526bde9f2050f5bb981b6a016e37384867ed8c01b532e02556b",
+        "git_blob": "725bfaea7e1bb653512bbeac92dfe81be4f93cf3",
+        "start_line": 5213,
+        "max_lines": 99,
+        "base64_length": 50688
+      }
+    ]
+  },
+  {
+    "name": "Penrose_Argon_Optical_History_Algebra_v0_6.zip",
+    "bytes": 44863,
+    "sha256": "6b45b1b3e961d100ca3490c020eab55459f437a4d16d7ceaee8c0bdba7663cd3",
+    "git_blob": "6443340ccf5da45fb8aa1f77705e6bb2f8f7eb10",
+    "parts": [
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_6.zip",
+        "bytes": 44863,
+        "sha256": "6b45b1b3e961d100ca3490c020eab55459f437a4d16d7ceaee8c0bdba7663cd3",
+        "git_blob": "6443340ccf5da45fb8aa1f77705e6bb2f8f7eb10",
+        "start_line": 5312,
+        "max_lines": 117,
+        "base64_length": 59820
+      }
+    ]
+  },
+  {
+    "name": "Penrose_Argon_Optical_History_Algebra_v0_7.zip",
+    "bytes": 449812,
+    "sha256": "31f0de6f9286f188be9014dca709fd22fff855c85a9ab83c3379c16a22aca095",
+    "git_blob": "90b5edbc21868d1a17df7c14878df82f0dfe2a95",
+    "parts": [
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_7.zip.part000",
+        "bytes": 192000,
+        "sha256": "96e0b8ce72c3a15d9f3533eed8acfed64059cd908d67f893c97c33ee0558e323",
+        "git_blob": "dda2cb8d1535cc6ea25f7a0963776956f65a925a",
+        "start_line": 5429,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_7.zip.part001",
+        "bytes": 192000,
+        "sha256": "bfb48301ead3d163dfb1d56a2e82077d39291d0f4c8ea757e459aec39f875e2e",
+        "git_blob": "0b09caacfa9ab0f7bfed8ac6e56695788d133dba",
+        "start_line": 5929,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_7.zip.part002",
+        "bytes": 65812,
+        "sha256": "b23f31e01ac8496dc6fb90b8dd5571a068f9f376841340187bea42bebed48b58",
+        "git_blob": "b75e0511be94fdcc3d5203bbf45c14a8616e79a3",
+        "start_line": 6429,
+        "max_lines": 172,
+        "base64_length": 87752
+      }
+    ]
+  },
+  {
+    "name": "Penrose_Argon_Optical_History_Algebra_v0_8.zip",
+    "bytes": 3418542,
+    "sha256": "3783e1a37b0960631ab2736b9654afa193b815c741a8fb4875d3e2c6e03b60fa",
+    "git_blob": "613bafb06176d144820f43a441333c4c1360e9df",
+    "parts": [
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part000",
+        "bytes": 192000,
+        "sha256": "d1fb9d5c8a548fdb69343835c8fc726365a40faccee5008d1eeb2667623606f3",
+        "git_blob": "a46a6a27142ef41ffbba9cf39f72b00544804e0b",
+        "start_line": 6601,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part001",
+        "bytes": 192000,
+        "sha256": "12f2e15fe19a5b236e6698f3f92db2bfb16da2bef6798761a31337faebefb80c",
+        "git_blob": "8f06038bbdb9359e616413548a0c14c661957490",
+        "start_line": 7101,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part002",
+        "bytes": 192000,
+        "sha256": "b1b1298f245e7e65caf284886cea84312e59cb64608eda6d7445947f7825151a",
+        "git_blob": "8fb98ab565428fc9355a27c4c98d05bcc5a6f8a3",
+        "start_line": 7601,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part003",
+        "bytes": 192000,
+        "sha256": "ac28e5a6917d237aba7816ea49ed56bc9be186924b65be7bbaa4d406213e2f41",
+        "git_blob": "36e187f44bc6a343292542aafeaaf33f3a398cc3",
+        "start_line": 8101,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part004",
+        "bytes": 192000,
+        "sha256": "74331a3c9899d6d2f68b5b6a6732e785f240a5b4f4a74b65b8a64e3d603d5e3e",
+        "git_blob": "f16e6fcab4d2cb05dbd35e1c29a26a2c95a4276c",
+        "start_line": 8601,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part005",
+        "bytes": 192000,
+        "sha256": "4a78ebc493822b70873f3abd6d8f0d577f9b6339e1554e7e7d89dffc16088910",
+        "git_blob": "d7d7b9e4f07145438f18d0a9b09545f8af3cb1db",
+        "start_line": 9101,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part006",
+        "bytes": 192000,
+        "sha256": "ce0c57548fa278b44a9f72294ca2ebaf17a4b9faa8b505ed4bfd3e80275d9ef7",
+        "git_blob": "e224e052d35dce050d20b0b754567adcb805565f",
+        "start_line": 9601,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part007",
+        "bytes": 192000,
+        "sha256": "290ebd32fb2d8d2f252ffdfe196b716b06f330de2334c5f3a57709061edc4418",
+        "git_blob": "d8860a4c3de75f598c9e4a6ced9ce2990554f47d",
+        "start_line": 10101,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part008",
+        "bytes": 192000,
+        "sha256": "33c2e23983f371f89053f5e9c6ee90e9fbe8589ab8b4adfaa8df70d2bbcd8ea2",
+        "git_blob": "d108a8ce76dc4f38cceeefa7591cb3019ffb6306",
+        "start_line": 10601,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part009",
+        "bytes": 192000,
+        "sha256": "c9d20c19bbb49240943fab7cad77efbbb8b6bc665eee87d00de99d3a176e574b",
+        "git_blob": "f48c29f7c4ac019296741841e674a6af96fe5f5e",
+        "start_line": 11101,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part010",
+        "bytes": 192000,
+        "sha256": "a903ac8d12e5ab0511bc1a74d7b70174b9f9ca3f27809cf4d057d3afb6b360c7",
+        "git_blob": "f150f6a21dbc495322f44eea222deee42f71e3f5",
+        "start_line": 11601,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part011",
+        "bytes": 192000,
+        "sha256": "c7a624ef6b3c30ad4dfc19831d8ddb3f541ed37717baf9b01be3afa76c16fe3f",
+        "git_blob": "d199b23ba11aef472cbdb900d8a453f52603771b",
+        "start_line": 12101,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part012",
+        "bytes": 192000,
+        "sha256": "9c6b37ad7350d9aea02d11baf1bf640dafee95a62f1e20c4395b7191a589ced3",
+        "git_blob": "7a771871f280406dada76cc26ed8f5ce72e07370",
+        "start_line": 12601,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part013",
+        "bytes": 192000,
+        "sha256": "360d14c1485b43365d32369acae6ffa7ab7655cda0a3f41e7e3adaef87133278",
+        "git_blob": "af94d1b0b4fc5826442d2920eda6243bc6ba4d48",
+        "start_line": 13101,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part014",
+        "bytes": 192000,
+        "sha256": "5e9297a2d8444934d6dd5be4153c8adbfc70effa4d1d44262567b15f90c2c0aa",
+        "git_blob": "fdbb8c94b61351dad097f751d9032691c28321d7",
+        "start_line": 13601,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part015",
+        "bytes": 192000,
+        "sha256": "613a0a90fc684b6891bad636f75234248e2866a51fb59e1bffc8948c6e59690c",
+        "git_blob": "840756f718cd294c22cd521753a044907c7397e0",
+        "start_line": 14101,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part016",
+        "bytes": 192000,
+        "sha256": "16156e62f9b9683ff03f3f54648ecbc706d9085a7ed0614552977481ebb2dd9e",
+        "git_blob": "55b7c669f2325055de2c0351d2893ac0326006ba",
+        "start_line": 14601,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_8.zip.part017",
+        "bytes": 154542,
+        "sha256": "5c2003a67844b99145d1c6c644db4bdf36755e20b78cf8483f453557a9601bad",
+        "git_blob": "2ef98b0c6d162b0cb9a39dcd5a3aad376b5843a1",
+        "start_line": 15101,
+        "max_lines": 403,
+        "base64_length": 206056
+      }
+    ]
+  },
+  {
+    "name": "Penrose_Argon_Optical_History_Algebra_v0_9.zip",
+    "bytes": 230777,
+    "sha256": "dfe97a86ab04a9b241e1419fe6ea9014e96b19a2f4e0ebee3f0e807fda06f246",
+    "git_blob": "30fd6057548a09abd860be51064e43563a998f07",
+    "parts": [
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_9.zip.part000",
+        "bytes": 192000,
+        "sha256": "cf731c1d66d67c6e9c2c4ba41e2c5d09b8bbd96ecac8a2900b5d7bd9d0cb5b22",
+        "git_blob": "7320575491c7f208062244b179bd70becae944e3",
+        "start_line": 15504,
+        "max_lines": 500,
+        "base64_length": 256000
+      },
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_9.zip.part001",
+        "bytes": 38777,
+        "sha256": "e7797c387a7f955794667096a181a8d19816053cf3e3eb9d3658531659ca86da",
+        "git_blob": "addc4458ad0623645aaa80f2535076ce9841e813",
+        "start_line": 16004,
+        "max_lines": 101,
+        "base64_length": 51704
+      }
+    ]
+  },
+  {
+    "name": "Penrose_Argon_Optical_History_Algebra_v0_10.zip",
+    "bytes": 93806,
+    "sha256": "002ce9c349d853876686545817634ebfd77455d1249ba4b983f11ec65ea9409c",
+    "git_blob": "006b0785653cc97d81a18ad3d73ae89cae49f3b3",
+    "parts": [
+      {
+        "path": "archives/Penrose_Argon_Optical_History_Algebra_v0_10.zip",
+        "bytes": 93806,
+        "sha256": "002ce9c349d853876686545817634ebfd77455d1249ba4b983f11ec65ea9409c",
+        "git_blob": "006b0785653cc97d81a18ad3d73ae89cae49f3b3",
+        "start_line": 16105,
+        "max_lines": 245,
+        "base64_length": 125076
+      }
+    ]
+  }
+]
